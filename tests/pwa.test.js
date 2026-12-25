@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..'), SCOPE = 'https://site.test/Calculator/'
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 // Сеть отдаёт файлы проекта; answer(адрес внутри папки) может подменить ответ или бросить ошибку
-function world({ answer = () => undefined, saved = new Map() } = {}) {
+function world({ answer = () => undefined, saved = new Map(), online = true } = {}) {
   const on = {}, asked = [];
   const net = async (request) => {
     const url = new URL(request.url ?? request), file = url.pathname.replace('/Calculator/', '');
@@ -29,7 +29,7 @@ function world({ answer = () => undefined, saved = new Map() } = {}) {
   };
   const timers = [];
   vm.runInNewContext(readWorker(), {
-    self: { registration: { scope: SCOPE }, location: new URL(SCOPE), addEventListener: (name, run) => { on[name] = run; } },
+    self: { registration: { scope: SCOPE }, location: new URL(SCOPE), navigator: { onLine: online }, addEventListener: (name, run) => { on[name] = run; } },
     caches, fetch: net, URL, Response, setTimeout: (run, ms, ...all) => { const t = setTimeout(run, Math.min(ms, 20), ...all); timers.push(t); return t; }, clearTimeout,
   });
   const wait = (name) => new Promise((done, fail) => { on[name]({ waitUntil: (p) => p.then(done, fail) }); });
@@ -66,6 +66,15 @@ test('с сетью страница свежая, а не из запаса', a
   const w = world({ saved, answer: (f) => f === 'Calculator.html' && new Response('новая') });
   assert.equal(await (await w.open()).text(), 'новая');
   assert.equal(await (await w.open()).text(), 'новая');
+});
+
+test('устройство без сети: запас сразу, без запроса; запаса нет — всё же пробуем сеть', async () => {
+  const saved = new Map();
+  await world({ saved }).install();
+  const w = world({ saved, online: false, answer: () => new Promise(() => {}) });
+  assert.equal(await (await w.open()).text(), read('Calculator.html'));
+  assert.deepEqual(w.asked, []);
+  assert.equal((await world({ online: false }).open()).status, 200);
 });
 
 test('сервер сломан или молчит — страница из запаса; запаса нет — ответа ждём', async () => {

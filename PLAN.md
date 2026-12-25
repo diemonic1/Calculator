@@ -381,4 +381,5 @@
 - Страница всегда сначала из сети, запас только без неё; запас меняется целиком, поэтому страница и файлы в нём одной версии.
 - На сотню запросов сразу GitHub Pages ответил одним 503, и запас не собрался: теперь по 6 загрузок и до 4 попыток на файл.
 - PWABuilder не видел service worker: их браузер падал (`Target closed`), а запасной способ ищет `navigator.serviceWorker.register('…')` в разметке. Поэтому эта строка в `Calculator.html`, а не в `pwa.js`.
-- Встроенный браузер Claude не запускает service worker (`An unknown error occurred when fetching the script`), поэтому работа без сети проверена только тестами (`tests/pwa.test.js`). На iPhone проверяет пользователь.
+- Встроенный браузер Claude не запускает service worker (`An unknown error occurred when fetching the script`), здесь работа без сети проверяется только тестами (`tests/pwa.test.js`). Пользователь проверил на iPhone и Android: работает.
+- На Android запуск без сети был заметно дольше: ждали ответа сервера 3 с. Теперь при `navigator.onLine === false` запас отдаётся сразу, а ожидание 1 с (v1.5.3).

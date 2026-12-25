@@ -93,7 +93,7 @@ The calculator says that it could not solve the problem instead of guessing.
 
 Not planned: camera input and step-by-step solutions.
 
-The interface has been tested in desktop Chromium, including emulated phone sizes. Offline mode is covered by automated tests only. It has not been tested on real phones, in Safari or in Firefox yet. The full list is in [TODO.md](TODO.md) (in Russian).
+The interface has been tested in desktop Chromium, including emulated phone sizes. Installation and offline mode work on iPhone and Android. The rest has not been tested systematically on real phones, in Safari or in Firefox yet. The full list is in [TODO.md](TODO.md) (in Russian).
 
 ## Running it
 
