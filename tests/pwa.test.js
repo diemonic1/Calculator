@@ -124,6 +124,34 @@ test('чужие адреса, другие страницы и не GET иду�
   assert.equal(w.get('Calculator.html', { method: 'POST' }), null);
 });
 
+test('регистрация видна в разметке: так её ищет PWABuilder', () => {
+  const [, , file] = read('Calculator.html').match(/navigator\.serviceWorker\.register\(\s*(['"])(.*?)\1/); // выражение из их ServiceWorkerDetector.cs
+  assert.ok(fs.existsSync(path.join(root, file)));
+});
+
+// pwa.js с поддельной страницей: сколько раз она зарегистрировала service worker
+function registered(address, { ready = 'complete', worker = {} } = {}) {
+  let count = 0, load = null;
+  const link = { href: '', getAttribute: () => link.href, setAttribute: (_, v) => { link.href = v; } };
+  const Calc = { i18n: { lang: 'en' }, ui: { prefs: { watch() {} } } };
+  vm.runInNewContext(read('js/ui/pwa.js'), {
+    Calc, location: new URL(address), navigator: worker ? { serviceWorker: worker } : {}, URLSearchParams, console,
+    document: { readyState: ready, querySelector: () => link }, window: { addEventListener: (_, run) => { load = run; } },
+  });
+  Calc.ui.pwa(async () => { count++; });
+  const early = count;
+  load?.();
+  return { early, count, manifest: link.href };
+}
+test('регистрация на сайте после загрузки, на localhost только с ?pwa, с диска никогда', () => {
+  assert.deepEqual(registered(`${SCOPE}Calculator.html`, { ready: 'loading' }), { early: 0, count: 1, manifest: 'manifest.en.webmanifest' });
+  assert.equal(registered(`${SCOPE}Calculator.html`).count, 1);
+  assert.equal(registered('http://127.0.0.1:8123/Calculator.html').count, 0);
+  assert.equal(registered('http://127.0.0.1:8123/Calculator.html?pwa').count, 1);
+  assert.equal(registered('file:///C:/Calculator/Calculator.html').count, 0);
+  assert.equal(registered(`${SCOPE}Calculator.html`, { worker: null }).count, 0);
+});
+
 test('манифесты: одно приложение на двух языках, значки и разделы существуют', () => {
   const [ru, en] = ['manifest.webmanifest', 'manifest.en.webmanifest'].map((f) => JSON.parse(read(f)));
   for (const key of ['id', 'start_url', 'scope', 'display', 'icons']) assert.deepEqual(ru[key], en[key]);
