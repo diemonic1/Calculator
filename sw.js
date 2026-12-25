@@ -8,9 +8,10 @@
 //   поэтому страница и файлы в нём всегда одной версии.
 // - Новый service worker не выгоняет прежний, а ждёт, пока закроют открытые страницы: их запас ещё нужен.
 // - Курсы валют и всё с чужих адресов идёт мимо: у раздела «Валюты» своё хранение.
-const FILES = 'c0a48a51'; // ?v=… файлов страницы
-const PAGE = 'ec5686fd'; // отпечаток страницы, шрифтов, значков и манифестов
+const FILES = '156dda6b'; // ?v=… файлов страницы
+const PAGE = '0f89585b'; // отпечаток страницы, шрифтов, значков и манифестов
 const PREFIX = 'calculator-', NAME = PREFIX + PAGE, WAIT = 3000;
+const LINES = 6, TRIES = 4, REST = 1000; // одновременных загрузок; попыток на файл; мс перед второй попыткой, дальше дольше
 const HTML = 'Calculator.html';
 const EXTRA = [ // этих файлов нет в разметке или они без номера
   `js/worker.js?v=${FILES}`, `vendor/jsxgraph/jsxgraphcore.js?v=${FILES}`,
@@ -20,20 +21,30 @@ const EXTRA = [ // этих файлов нет в разметке или он�
   'manifest.webmanifest', 'manifest.en.webmanifest',
 ];
 const at = (file) => new URL(file, self.registration.scope).href;
-const fresh = async (file) => {
-  const answer = await fetch(at(file), { cache: 'no-cache' }); // спросить сервер, не изменился ли файл, а не верить кешу браузера
-  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
-  return answer;
-};
+async function fresh(file) {
+  for (let left = TRIES - 1; ; left--) {
+    // no-cache: спросить сервер, не изменился ли файл, а не верить кешу браузера
+    const answer = await fetch(at(file), { cache: 'no-cache' }).catch((e) => { if (!left) throw e; return null; });
+    if (answer?.ok) return answer;
+    if (!left) throw new Error(`${file}: ${answer.status}`);
+    await new Promise((done) => { setTimeout(done, REST * (TRIES - left)); });
+  }
+}
+// Файлов около сотни: на все сразу GitHub Pages иногда отвечает 503, поэтому берём понемногу
+async function each(files, run) {
+  const queue = [...files];
+  await Promise.all(Array.from({ length: LINES }, async () => { while (queue.length) await run(queue.shift()); }));
+}
 
 async function store() {
   const page = await fresh(HTML), html = await page.clone().text();
   const linked = [...html.matchAll(/(?:src|href)="([^"?]+\?v=([^"]*))"/g)];
   // Сайт обновляется не мгновенно: страница могла прийти от другой версии. Тогда попробуем в следующий раз
   if (!linked.length || linked.some(([, , v]) => v !== FILES)) throw new Error('страница другой версии');
-  const files = [...linked.map(([, file]) => file), ...EXTRA], answers = await Promise.all(files.map(fresh));
+  const files = [...linked.map(([, file]) => file), ...EXTRA], answers = new Map();
+  await each(files, async (file) => { answers.set(file, await fresh(file)); });
   const cache = await caches.open(NAME);
-  await Promise.all([cache.put(at(HTML), page), ...files.map((file, i) => cache.put(at(file), answers[i]))]);
+  await Promise.all([cache.put(at(HTML), page), ...files.map((file) => cache.put(at(file), answers.get(file)))]);
 }
 async function forget() {
   for (const name of await caches.keys()) if (name.startsWith(PREFIX) && name !== NAME) await caches.delete(name); // чужие запасы на том же домене не трогаем

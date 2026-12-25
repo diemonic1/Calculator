@@ -84,6 +84,23 @@ test('хранилище недоступно — страница и файлы
   assert.equal((await w.get('css/app.css')).status, 200);
 });
 
+test('случайный сбой сервера или сети не срывает запас, загрузок сразу немного', async () => {
+  const seen = new Set();
+  let now = 0, most = 0;
+  const w = world({ answer: async (f) => {
+    most = Math.max(most, ++now);
+    await new Promise((done) => { setTimeout(done, 1); });
+    now--;
+    if (seen.has(f)) return undefined;
+    seen.add(f);
+    if (f === 'js/ui/layout.js') return new Response('', { status: 503 });
+    return f === 'css/app.css' ? down() : undefined;
+  } });
+  await w.install();
+  assert.equal(w.saved.size, 1);
+  assert.ok(most <= 6, `сразу ${most}`);
+});
+
 test('не скачалось или пришло от другой версии — запас не меняется', async () => {
   for (const answer of [(f) => f.endsWith('.woff2') && new Response('', { status: 500 }), (f) => f === 'js/worker.js' && down(), (f) => f === 'Calculator.html' && new Response('<script src="js/ui/app.js?v=другая">')]) {
     const w = world({ answer });
