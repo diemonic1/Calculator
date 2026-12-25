@@ -2,12 +2,31 @@
 
 A scientific calculator that runs entirely in the browser: exact arithmetic, equations, inequalities, systems, calculus and graphs. You type a problem the way it looks on paper and the answer appears as you type.
 
-**[Open the calculator](https://bodaiot.github.io/Calculator/Calculator.html)**
+[![license](https://img.shields.io/github/license/diemonic1/Calculator.svg)](LICENSE)
+[![latest](https://img.shields.io/github/v/release/diemonic1/Calculator.svg)](https://github.com/diemonic1/Calculator/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/diemonic1/Calculator/total)](https://github.com/diemonic1/Calculator/releases)
+
+**[Open the calculator](https://bodaiot.github.io/Calculator/Calculator.html)** or [download the Android app](https://github.com/diemonic1/Calculator/releases/latest)
 
 It is written in plain HTML, CSS and JavaScript. There is no build step, no framework, no server and nothing to install. The interface is inspired by Photomath, but there is no camera input and there are no step-by-step solutions.
 
+## Screenshots
+
+![Graphs with intersection points and the area between two curves](./screenshots/C2.png)
+
+| ![Integral in the calculator](./screenshots/C1.png) | ![Graphs, light theme](./screenshots/C3.png) |
+|---|---|
+| ![System of equations](./screenshots/C4.png) | ![Price comparison](./screenshots/C5.png) |
+| ![Unit converter](./screenshots/C6.png) | ![Currencies](./screenshots/C7.png) |
+
+![Screen size comparison](./screenshots/C8.png)
+
+| ![Equation on a phone](./screenshots/C9.png) | ![Graphs on a phone](./screenshots/C10.png) | ![History on a phone](./screenshots/C11.png) | ![Trigonometric equation on a phone](./screenshots/C12.png) |
+|---|---|---|---|
+
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Examples](#examples)
 - [What is not there yet](#what-is-not-there-yet)
@@ -163,7 +182,8 @@ vendor/           third-party libraries and fonts
 tests/            tests
 docs/             architecture, interface and acceptance notes (in Russian)
 android/          Capacitor wrapper that builds the Android app
-tools/            helper script that updates cache-busting versions
+screenshots/      pictures for this file
+tools/            helper scripts: cache-busting versions and screenshots
 ```
 
 `js/core`, `js/engine`, `js/editor` and `js/tools` do not touch the DOM, so they run in Node as they are. Scripts are ordinary `<script>` files sharing one `Calc` namespace. ES modules are avoided because they do not work when the page is opened from disk.
@@ -179,6 +199,10 @@ npm test
 The suite has more than 400 tests and takes about a minute. It includes problems with known answers and generated problems whose answers are known by construction. To run ten times as many generated problems, set `CALC_CASES=10`.
 
 After changing anything in `css/`, `js/` or `vendor/`, run `npm run version`. It updates the `?v=` marks in `Calculator.html` and `sw.js`, so browsers do not mix old and new files. A test checks that you did.
+
+## Updating the screenshots
+
+On Windows run `tools\screenshots\make-screenshots.bat`, on other systems `node tools/screenshots/shoot.js`. The script starts Edge or Chrome without a window and with a temporary profile, fills every section with demo data and overwrites `screenshots/C1.png` to `C12.png`. What each picture shows is described in `tools/screenshots/demo.js`.
 
 ## Contributing
 
