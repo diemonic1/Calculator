@@ -72,6 +72,7 @@
 | `js/ui/app.js` | сборка экрана: ввод → расчёт → ответ → история | 8, 9 |
 | `js/ui/runner.js`, `js/worker.js` | расчёт в Web Worker с лимитом времени | 9 |
 | `js/ui/storage.js`, `history.js`, `settings.js` | хранение, список истории, настройки: только данные, без DOM | 9 |
+| `sw.js`, `js/ui/pwa.js`, `manifest*.webmanifest` | приложение: запас файлов для работы без интернета, его подключение, название и значки на двух языках. На localhost включается адресом `?pwa` | 19 |
 | `js/ui/theme.js` | применяет настройки и язык в `<head>`, `translate()` для разметки, создаёт `Calc.ui.store` и `Calc.ui.prefs` | 9 |
 | `js/ui/sheet.js`, `panels.js` | панель поверх экрана (фокус, затемнение, анимация) и её содержимое | 9 |
 | `tools/version.js` | `npm run version`: номер `?v=…` в `Calculator.html` | 9 |

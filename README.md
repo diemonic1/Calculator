@@ -56,6 +56,7 @@ It is written in plain HTML, CSS and JavaScript. There is no build step, no fram
 - English and Russian, chosen from the browser language or in the settings.
 - History of the last 100 problems. Tap one to bring it back.
 - A tooltip for every key.
+- Can be installed as an app from the browser menu. After the first visit it opens without an internet connection and updates together with the site.
 
 History, settings and graphs are stored only in your browser (`localStorage`). The only network request, apart from loading the page itself, is for currency rates.
 
@@ -92,9 +93,11 @@ The calculator says that it could not solve the problem instead of guessing.
 
 Not planned: camera input and step-by-step solutions.
 
-The interface has been tested in desktop Chromium, including emulated phone sizes. It has not been tested on real phones, in Safari or in Firefox yet. The full list is in [TODO.md](TODO.md) (in Russian).
+The interface has been tested in desktop Chromium, including emulated phone sizes. Offline mode is covered by automated tests only. It has not been tested on real phones, in Safari or in Firefox yet. The full list is in [TODO.md](TODO.md) (in Russian).
 
 ## Running it
+
+The service worker is off on `localhost`, so that it does not serve old files during development. To try it there, add `?pwa` to the address.
 
 Clone the repository and serve the folder with any static server:
 
@@ -133,6 +136,8 @@ Exact fractions, roots and polynomials, equation and inequality solving, case an
 
 ```
 Calculator.html   the page and the list of scripts
+sw.js             service worker: offline copy of the page
+manifest.*        app name, icons and shortcuts in Russian and English
 css/              styles
 js/core/          expression tree, parser, printer, independent numeric evaluator
 js/engine/        solvers: arithmetic, equations, inequalities, systems, calculus
@@ -159,7 +164,7 @@ npm test
 
 The suite has more than 400 tests and takes about a minute. It includes problems with known answers and generated problems whose answers are known by construction. To run ten times as many generated problems, set `CALC_CASES=10`.
 
-After changing anything in `css/`, `js/` or `vendor/`, run `npm run version`. It updates the `?v=` marks in `Calculator.html`, so browsers do not mix old and new files. A test checks that you did.
+After changing anything in `css/`, `js/` or `vendor/`, run `npm run version`. It updates the `?v=` marks in `Calculator.html` and `sw.js`, so browsers do not mix old and new files. A test checks that you did.
 
 ## Contributing
 

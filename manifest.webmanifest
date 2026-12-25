@@ -1,0 +1,23 @@
+{
+  "id": "./Calculator.html",
+  "name": "Калькулятор",
+  "short_name": "Калькулятор",
+  "description": "Инженерный калькулятор: уравнения, неравенства, системы, производные, интегралы, пределы и графики",
+  "lang": "ru",
+  "start_url": "./Calculator.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#1b1b1e",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Графики", "url": "./Calculator.html#graphs" },
+    { "name": "Конвертер", "url": "./Calculator.html#converter" },
+    { "name": "Валюты", "url": "./Calculator.html#currency" }
+  ]
+}
