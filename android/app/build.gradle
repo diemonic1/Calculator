@@ -1,0 +1,31 @@
+apply plugin: 'com.android.application'
+
+def number = new groovy.json.JsonSlurper().parse(file('../../package.json')).version // номер версии один на сайт и приложение
+def (major, minor, patch) = number.tokenize('.')*.toInteger()
+
+android {
+    namespace = 'com.github.diemonic1.calculator'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId 'com.github.diemonic1.calculator'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode major * 10000 + minor * 100 + patch
+        versionName number
+    }
+    buildTypes {
+        // Подписано ключом отладки этого компьютера: для установки с файла хватает, для Google Play нужен свой ключ.
+        // APK, подписанный другим ключом, поверх не установится.
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_21; targetCompatibility JavaVersion.VERSION_21 }
+    lint { checkReleaseBuilds = false }
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.activity:activity:1.11.0'
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.core:core-splashscreen:1.2.0'
+}

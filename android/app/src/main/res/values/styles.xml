@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#121214</color>
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar" />
+    <!-- Имя задано Capacitor: эту тему он включает после запуска -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">#1b1b1e</item>
+        <item name="android:navigationBarColor">@color/page</item>
+    </style>
+    <style name="AppTheme.Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/page</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>

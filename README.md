@@ -111,6 +111,19 @@ Then open <http://localhost:8123/Calculator.html>.
 
 The page is also designed to open directly from disk with a double click. In that case the browser may block Web Workers, so long calculations run on the main thread.
 
+### Android app
+
+`android/` is a small [Capacitor](https://capacitorjs.com) wrapper with all files inside the APK, so the app starts without the site. It does not update together with the site: build and install a new APK instead.
+
+You need a JDK (21 or newer) and the Android SDK with platform 36 and build tools 36.0.0. Put the SDK path in `android/local.properties` or `ANDROID_HOME`.
+
+```sh
+npm install --prefix android   # once, downloads Capacitor
+node android/build.js --online # later runs work without --online
+```
+
+The result is `android/Calculator-<version>.apk`, signed with the local debug key.
+
 To publish your own copy, put the folder on any static hosting, such as GitHub Pages.
 
 ## How answers are checked
@@ -149,6 +162,7 @@ js/worker.js      runs the solver in a Web Worker
 vendor/           third-party libraries and fonts
 tests/            tests
 docs/             architecture, interface and acceptance notes (in Russian)
+android/          Capacitor wrapper that builds the Android app
 tools/            helper script that updates cache-busting versions
 ```
 

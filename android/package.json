@@ -1,0 +1,8 @@
+{
+  "name": "calculator-android",
+  "private": true,
+  "description": "Обёртка Capacitor. Калькулятору эти пакеты не нужны, только сборке APK.",
+  "dependencies": {
+    "@capacitor/android": "8.5.0"
+  }
+}

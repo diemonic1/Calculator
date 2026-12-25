@@ -383,3 +383,9 @@
 - PWABuilder не видел service worker: их браузер падал (`Target closed`), а запасной способ ищет `navigator.serviceWorker.register('…')` в разметке. Поэтому эта строка в `Calculator.html`, а не в `pwa.js`.
 - Встроенный браузер Claude не запускает service worker (`An unknown error occurred when fetching the script`), здесь работа без сети проверяется только тестами (`tests/pwa.test.js`). Пользователь проверил на iPhone и Android: работает.
 - На Android запуск без сети был заметно дольше: ждали ответа сервера 3 с. Теперь при `navigator.onLine === false` запас отдаётся сразу, а ожидание 1 с (v1.5.3).
+
+**APK для Android, 26.12.2026.** Обёртка Capacitor в `android/`, файлы калькулятора внутри, сборка `node android/build.js`.
+
+- Сам калькулятор по-прежнему без зависимостей: пакет Capacitor нужен только сборке и лежит в `android/node_modules` (не в git).
+- `android/app.js` подключается только в приложении: сохранение PNG, полный экран и цвет полос системы. «Назад» обрабатывает `MainActivity`.
+- Подпись ключом отладки этого компьютера. Собран без скачиваний и установлен на телефон; работу на телефоне проверяет пользователь.
