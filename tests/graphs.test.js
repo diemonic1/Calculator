@@ -119,7 +119,7 @@ test('разрывы не соединены, края области опред
 });
 
 test('точки линий лежат на линиях', () => {
-  for (const s of ['x^2+y^2=4', 'x*y=1', 'y^2=x^3-x', 'x^2/9-y^2=1', 'x^2=y^2']) {
+  for (const s of ['x^2+y^2=4', 'x*y=1', 'y^2=x^3-x', 'x^2/9-y^2=1', 'x^2=y^2', '(x^2+y^2-1)^3-x^2*y^3=0']) {
     const zero = G.curve.compile(line(s)).zero, { lines } = draw(s);
     assert.ok(lines.length, s);
     for (const l of lines) for (const [x, y] of l) assert.ok(Math.abs(zero(x, y)) < 0.05, `${s}: ${x}, ${y}`);

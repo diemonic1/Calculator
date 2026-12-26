@@ -94,7 +94,8 @@
     render.ready.then(() => {
       if (signal.aborted) return;
       input = render.input(field, ed, { placeholder: () => t('graphs.placeholder'), size: Calc.ui.graphsRows.SIZE });
-      for (const text of [['y', '=', 'x', { t: 'pow', n: ['2'] }], ['x', { t: 'pow', n: ['2'] }, '+', 'y', { t: 'pow', n: ['2'] }, '=', '4'], ['y', '=', 'a', { t: 'fn', name: 'sin', x: ['x'] }], ['y', '<', 'x', '+', '1']]) {
+      for (const text of [['y', '=', 'x', { t: 'pow', n: ['2'] }], ['x', { t: 'pow', n: ['2'] }, '+', 'y', { t: 'pow', n: ['2'] }, '=', '4'], ['y', '=', 'a', { t: 'fn', name: 'sin', x: ['x'] }], ['y', '<', 'x', '+', '1'],
+        ['(', 'x', { t: 'pow', n: ['2'] }, '+', 'y', { t: 'pow', n: ['2'] }, '-', '1', ')', { t: 'pow', n: ['3'] }, '-', 'x', { t: 'pow', n: ['2'] }, 'y', { t: 'pow', n: ['3'] }, '=', '0']]) {
         samples.append(button('graph-sample', () => { S.items.push(newItem([structuredClone(text)])); changed(); }, render.formula(text, { mode: 'input', size: 17, label: Calc.ui.graphsRows.speak([text]) })));
       }
       draw();
