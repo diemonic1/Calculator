@@ -37,6 +37,11 @@
 5. Открой `https://api.github.com/repos/diemonic1/Calculator/releases/latest` и убедись, что там новая версия и APK.
 6. Старый релиз удаляй, только если пользователь попросил и подтвердил, и только после публикации нового. Тег не трогай.
 
+## Сборка APK
+
+- Инструменты в стандартных местах, общих для всех Android-проектов: Android SDK в `%LOCALAPPDATA%\Android\Sdk` (путь в `android/local.properties`), Gradle, JDK 21 (`android/gradle/gradle-daemon-jvm.properties`) и библиотеки в `~/.gradle`. Из Unity ничего не брать.
+- Ключ подписи указан в `android/keystore.properties` (не в git), сам ключ: `S:\Programs\MyPrograms\AndroidKeystore\Calculator.keystore`. Без этого файла берётся `~/.android/debug.keystore`. Релиз всегда подписывай этим ключом, иначе он не встанет поверх установленного приложения. Ключ не коммить и не теряй.
+
 ## Не мешать пользователю
 
 Пользователь в это время работает за тем же компьютером.

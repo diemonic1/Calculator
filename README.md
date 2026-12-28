@@ -134,14 +134,14 @@ The page is also designed to open directly from disk with a double click. In tha
 
 `android/` is a small [Capacitor](https://capacitorjs.com) wrapper with all files inside the APK, so the app starts without the site. It does not update together with the site: build and install a new APK instead.
 
-You need a JDK (21 or newer) and the Android SDK with platform 36 and build tools 36.0.0. Put the SDK path in `android/local.properties` or `ANDROID_HOME`.
+You need Node.js, any recent Java and the Android SDK with platform 36 and build tools 36.0.0 (Android Studio installs it). Put the SDK path in `android/local.properties` or `ANDROID_HOME`. Gradle and JDK 21 are downloaded automatically.
 
 ```sh
 npm install --prefix android   # once, downloads Capacitor
 node android/build.js --online # later runs work without --online
 ```
 
-The result is `android/Calculator-<version>.apk`, signed with the local debug key.
+The result is `android/Calculator-<version>.apk`, signed with the local debug key. To sign with your own key, copy `android/keystore.properties.example` to `android/keystore.properties` (it is not in git). An APK signed with another key does not install over an existing app.
 
 To publish your own copy, put the folder on any static hosting, such as GitHub Pages.
 
