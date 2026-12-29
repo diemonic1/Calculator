@@ -1,5 +1,6 @@
 'use strict';
-// Публикует собранный APK релизом на GitHub: node android/publish.js описание.md [--dry-run]
+// Публикует собранный APK релизом на GitHub: node android/publish.js [описание.md] [--dry-run]
+// Без файла релиз выходит без описания.
 //
 // Устроено как publish-release.ps1 в SourceGit. Вход в GitHub тот же, что у git push (git credential fill), сайт и GitHub CLI не нужны;
 // другой токен можно задать в GH_TOKEN. Релиз создаётся черновиком и открывается только после загрузки и сверки файла.
@@ -28,9 +29,8 @@ function token() {
 
 async function main() {
   const dry = process.argv.includes('--dry-run'), notes = process.argv.slice(2).find((a) => !a.startsWith('--'));
-  if (!notes) throw new Error('Укажи файл с описанием: node android/publish.js описание.md [--dry-run]');
-  const body = fs.readFileSync(notes, 'utf8').trim();
-  if (!body) throw new Error('Описание пустое.');
+  const body = notes ? fs.readFileSync(notes, 'utf8').trim() : '';
+  if (notes && !body) throw new Error('Описание пустое.');
 
   // ---- APK: собран из текущих файлов и нужной версии ----
   const { version } = require('../package.json'), tag = `v${version}`, name = `Calculator-${version}.apk`, apk = path.join(__dirname, name);
@@ -58,7 +58,7 @@ async function main() {
   }
   if (!(await call('GET', API))?.permissions?.push) throw new Error(`У этого входа нет права публиковать в ${REPO}.`);
   if (await call('GET', `${API}/git/ref/tags/${tag}`)) throw new Error(`Тег ${tag} на GitHub уже есть.`);
-  console.log(`Релиз:   ${tag} (${REPO})\nФайл:    ${name}, ${(fs.statSync(apk).size / 1e6).toFixed(1)} МБ\nКоммит:  ${git(['log', '-1', '--format=%h %s'])}\nОписание:\n${body}\n`);
+  console.log(`Релиз:   ${tag} (${REPO})\nФайл:    ${name}, ${(fs.statSync(apk).size / 1e6).toFixed(1)} МБ\nКоммит:  ${git(['log', '-1', '--format=%h %s'])}\nОписание:\n${body || '(нет)'}\n`);
   if (dry) return console.log('Проверка пройдена, ничего не опубликовано.');
 
   const release = await call('POST', `${API}/releases`, { tag_name: tag, target_commitish: commit, name: `Calculator ${version}`, body, draft: true });

@@ -20,7 +20,7 @@ function fill() {
   for (const name of ['css', 'js', 'vendor', 'icons', 'manifest.webmanifest', 'manifest.en.webmanifest', 'LICENSE']) fs.cpSync(path.join(root, name), path.join(web, name), { recursive: true });
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(web, 'app.js'));
   fs.writeFileSync(path.join(web, 'index.html'), page(fs.readFileSync(path.join(root, 'Calculator.html'), 'utf8')));
-  fs.writeFileSync(path.join(assets, 'capacitor.config.json'), JSON.stringify({ appId: 'com.github.diemonic1.calculator', appName: 'Calculator', webDir: 'www', backgroundColor: '#121214' }));
+  fs.writeFileSync(path.join(assets, 'capacitor.config.json'), JSON.stringify({ appId: 'com.diemonic.calculator', appName: 'Calculator', webDir: 'www', backgroundColor: '#121214' }));
   fs.writeFileSync(path.join(assets, 'capacitor.plugins.json'), '[]');
 }
 function build(online) {

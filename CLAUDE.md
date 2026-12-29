@@ -32,13 +32,14 @@
 
 1. Версия поднята в `package.json` и `js/ui/menu.js`, всё закоммичено и запушено, сабмодуль на сайте обновлён.
 2. Собери APK: `node android/build.js`. Результат: `android/Calculator-<версия>.apk`.
-3. Напиши описание на английском в файл Markdown вне репозитория, образец смотри в прошлом релизе. Обязательно: что нового и как установить.
+3. Напиши описание на английском в файл Markdown вне репозитория, образец смотри в прошлом релизе. Обязательно: что нового и как установить. Если пользователь просит релиз без описания, файл не нужен: запускай `publish.js` без него.
 4. Проверь и опубликуй: `node android/publish.js описание.md --dry-run`, затем то же без `--dry-run`. Токен не выводи и никуда не записывай.
 5. Открой `https://api.github.com/repos/diemonic1/Calculator/releases/latest` и убедись, что там новая версия и APK.
 6. Старый релиз удаляй, только если пользователь попросил и подтвердил, и только после публикации нового. Тег не трогай.
 
 ## Сборка APK
 
+- Имя приложения для Android с версии 1.5.5: `com.diemonic.calculator` (`applicationId`, решение пользователя, раньше было `com.github.diemonic1.calculator`). Больше не меняй: с другим именем это другое приложение без данных. Код остаётся в пакете `com.github.diemonic1.calculator`.
 - Инструменты в стандартных местах, общих для всех Android-проектов: Android SDK в `%LOCALAPPDATA%\Android\Sdk` (путь в `android/local.properties`), Gradle, JDK 21 (`android/gradle/gradle-daemon-jvm.properties`) и библиотеки в `~/.gradle`. Из Unity ничего не брать.
 - Ключ подписи указан в `android/keystore.properties` (не в git), сам ключ: `S:\Programs\MyPrograms\AndroidKeystore\Calculator.keystore`. Без этого файла берётся `~/.android/debug.keystore`. Релиз всегда подписывай этим ключом, иначе он не встанет поверх установленного приложения. Ключ не коммить и не теряй.
 

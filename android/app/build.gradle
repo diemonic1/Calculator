@@ -9,10 +9,11 @@ def keystore = new Properties()
 if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
 
 android {
+    // Имя пакета только у кода; имя приложения для Android — applicationId.
     namespace = 'com.github.diemonic1.calculator'
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId 'com.github.diemonic1.calculator'
+        applicationId 'com.diemonic.calculator'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode major * 10000 + minor * 100 + patch
